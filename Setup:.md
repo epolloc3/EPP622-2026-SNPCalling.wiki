@@ -19,13 +19,23 @@ cd into folder:
 cd /lustre/isaac24/proj/UTK0505/<username>
 ```
 
-Make directory for test and cd into it:
+Make directory for test and raw reads:
 
 ```
 mkdir 02_test
 
 cd 02_test
+
+mkdir raw_reads
 ```
 
-Import raw data into 02_test directory 
+Copy raw data into 02_test directory:
+
+```
+cd ../../test2
+
+cp -r reads /lustre/isaac24/proj/UTK0505/<your_username>/02_test/raw_reads
+```
+
+
 
