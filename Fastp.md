@@ -29,9 +29,6 @@ do
         --html fastp_trimmed/${basename}.fastp.html
 done
 ```
-
-
-```
 scp fastp.html in a new tab
 ```
 scp yourusername@login.isaac.utk.edu:/lustre/isaac24/proj/UTK0505/yourusername1/analyses/fastp/\*html .
