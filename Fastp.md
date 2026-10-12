@@ -5,6 +5,10 @@ Start in this directory in your snps environment
 ```
 /lustre/isaac24/proj/UTK0505/<your_username>/test2/analyses
 ```
+Make a directory for your trimmed samples
+```
+mkdir 
+
 
 
 write a for loop to apply fastp 
