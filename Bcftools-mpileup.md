@@ -1,0 +1,56 @@
+Next we are going to find variants and begin snp calling after this our output should be a VCF files:
+
+first install bcf tools:
+```
+conda install bioconda::bcftools 
+```
+
+make a bcftools directory from your analyses directory
+```
+mkdir bcftools
+cd bcftools
+```
+
+link to bam files and index files (one file)
+```
+ln -s ../bwamem2/Sample_A.sorted.bam .
+ln -s ../bwamem2/Sample_A.sorted.bam.bai .
+```
+ 
+mpileup goes through the positions in the reference genome and collects bases from the alignments and computes the likelihood of the possible genotypes.
+```
+bcftools mpileup \
+  -f /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP \
+  -q 5 \
+  -d 250 \
+  -Ou \
+  -o Sample_A.pileup.bcf \
+  Sample_A.sorted.bam
+```
+
+What is mpileup doing?
+```
+bcftools index Sample_A.pileup.bcf
+bcftools view -r Chr01:10000-200000 Sample_A.pileup.bcf | tail
+```
+Next, turn the likelihoods into actual genotypes.
+```
+bcftools call \
+  -m \
+  -v \
+  -Ob \
+  -o Sample_A.raw.bcf \
+  Sample_A.pileup.bcf
+```
+Take a look at the genotypes:
+
+```
+bcftools index Sample_A.raw.bcf
+bcftools view -r Chr01:10000-2000000 Sample_A.raw.bcf | tail
+```
+look at how many variants we have in the results:
+```
+bcftools stats  Sample_A.raw.bcf > raw.stats.txt
+```
+Repeat with the next 3 samples...
