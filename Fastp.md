@@ -6,23 +6,6 @@ Start in this directory in your snps environment
 /lustre/isaac24/proj/UTK0505/<your_username>/test2/analyses
 ```
 
-Make a directory for the trimmed files
-
-``` 
-mkdir 00fastp
-cd 00fastp
-```
-
-symbolically link fastq.gz files into 00fastp
-```
-ln -s ../../raw_reads/*gz
-```
-
-make another directory in 00fastp for our trimmed files
-
-```
-mkdir fastp_trimmed
-```
 
 write a for loop to apply fastp 
 
