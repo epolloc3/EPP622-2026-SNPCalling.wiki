@@ -53,8 +53,21 @@ look at how many variants we have in the results:
 ```
 bcftools stats  Sample_A.raw.bcf > raw.stats.txt
 ```
+Next, Lets filter:
+```
+bcftools filter -i 'TYPE="snp" & INFO/MQ>=40 & FORMAT/DP>=10' -o Sample_A.filteredMQ40DP10.bcf Sample_A.raw.bcf
+bcftools stats Sample_A.filteredMQ40DP10.bcf > Sample_A.filteredMQ40DP10.stats.txt
+```
+```
+bcftools view --types snps -m2 -M2 -Oz -o Sample_A.filteredMQ40DP10Biallelic.vcf.gz Sample_A.filteredMQ40DP10.bcf
+bcftools stats Sample_A.filteredMQ40DP10Biallelic.vcf.gz > Sample_A.filteredMQ40DP10Biallelic.stats.txt
+```
 Repeat with the next 3 samples...
 
+Make a file of bams
+```
+ls ../bwamem2/*bam > bam_list.txt
+```
 Now, lets run our SNP calling:
 ```
 bcftools mpileup \
@@ -69,9 +82,8 @@ bcftools call \
   -Oz \
   -o Sample_A.raw.vcf.gz 
 
-bcftools stats  Sample_A.raw.vcf.gz > raw.stats.txt
-bcftools filter -i 'TYPE="snp" & INFO/MQ>=40 & FORMAT/DP>=10' -o 
-Sample_A.filteredMQ40DP10.vcf.gz Sample_A.raw.vcf.gz
+bcftools stats  Sample_A.raw.vcf.gz > Sample_Araw.stats.txt
+bcftools filter -i 'TYPE="snp" & INFO/MQ>=40 & FORMAT/DP>=10' -o Sample_A.filteredMQ40DP10.vcf.gz Sample_A.raw.vcf.gz
 bcftools stats Sample_A.filteredMQ40DP10.vcf.gz > Sample_A.filteredMQ40DP10.stats.txt
 
 
