@@ -46,8 +46,8 @@ bcftools call \
 Take a look at the genotypes:
 
 ```
-
-
+bcftools index Sample_A.raw.bcf
+bcftools view -r Chr01:10000-2000000 Sample_A.raw.bcf | tail
 ```
 look at how many variants we have in the results:
 ```
