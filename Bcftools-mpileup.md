@@ -46,11 +46,33 @@ bcftools call \
 Take a look at the genotypes:
 
 ```
-bcftools index Sample_A.raw.bcf
-bcftools view -r Chr01:10000-2000000 Sample_A.raw.bcf | tail
+
+
 ```
 look at how many variants we have in the results:
 ```
 bcftools stats  Sample_A.raw.bcf > raw.stats.txt
 ```
 Repeat with the next 3 samples...
+
+Now, lets run our SNP calling:
+```
+bcftools mpileup \
+  -Ou \
+  -q 5 \
+  -b bam_list.txt \
+  -f /lustre/isaac24/proj/UTK0505/test2/ref/sacCer3.fa \
+  -a AD,ADF,ADR,DP,SP | \
+bcftools call \
+  -m \
+  -v \
+  -Oz \
+  -o Sample_A.raw.vcf.gz 
+
+bcftools stats  Sample_A.raw.vcf.gz > raw.stats.txt
+bcftools filter -i 'TYPE="snp" & INFO/MQ>=40 & FORMAT/DP>=10' -o 
+Sample_A.filteredMQ40DP10.vcf.gz Sample_A.raw.vcf.gz
+bcftools stats Sample_A.filteredMQ40DP10.vcf.gz > Sample_A.filteredMQ40DP10.stats.txt
+
+
+done
